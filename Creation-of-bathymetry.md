@@ -1,0 +1,1 @@
+Attempt to follow the methodology of https://github.com/oceandie/agrif_mo/wiki/2.-AGRIF-zoom-with-a-bathymetry-consistent-with-GOSI10 to create both nests with coastlines compatible with the standard GOSI10 eORCA12 configuration. 
