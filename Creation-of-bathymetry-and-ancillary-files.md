@@ -35,12 +35,12 @@ ncks -O -d y,6786,7303 -d x,6788,10017 eORCA_R36_bathymetry_v3.1_wcoords.nc 2_eO
 ### Identifying the correct `x` and `y` values. 
 
 The 1/12 zoom is `xlo=750 xhi=1140 ylo=710 yhi=870 xref=3 yref=3 tref=3`. Coordinates start from 1 (Fortran), so if using Python it is necessary to subtract one from each coordinate value. By default halo sizes around the zoom are 4 nest cells in size, so these must be subtracted/added to enlarge the cutout. Hence, the zoom region is:
-* xlo_nest1 = (xlo-1)*xref - 4 == 
-* xhi_nest1 = (xhi-1)*xref + 4 == 
-* ylo_nest1 = (ylo-1)*yref - 4 == 
-* yhi_nest1 = (yhi-1)*yref + 4 == 
+* xlo_nest1 = (xlo-1)*xref - 4 == 2243
+* xhi_nest1 = (xhi-1)*xref + 4 == 3421
+* ylo_nest1 = (ylo-1)*yref - 4 == 2123
+* yhi_nest1 = (yhi-1)*yref + 4 == 2611
 
-
+In practise, this did not result in nav_lon and nav_lat coordinates that agreed between the nest and the global eORCA12 domain. I had to adjust them to find agreement (why?)...
 
 
 
