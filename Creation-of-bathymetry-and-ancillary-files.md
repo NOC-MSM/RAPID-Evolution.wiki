@@ -32,6 +32,18 @@ ncks -O -d y,6786,7303 -d x,6788,10017 eORCA_R36_bathymetry_v3.1_wcoords.nc 2_eO
 
 # Subsetting of eORCA12 ancillary files
 
+### Identifying the correct `x` and `y` values. 
+
+The 1/12 zoom is `xlo=750 xhi=1140 ylo=710 yhi=870 xref=3 yref=3 tref=3`. Coordinates start from 1 (Fortran), so if using Python it is necessary to subtract one from each coordinate value. By default halo sizes around the zoom are 4 nest cells in size, so these must be subtracted/added to enlarge the cutout. Hence, the zoom region is:
+* xlo_nest1 = (xlo-1)*xref - 4
+* xhi_nest1 = (xhi-1)*xref + 4
+* ylo_nest1 = (ylo-1)*yref - 4
+* yhi_nest1 = (yhi-1)*yref + 4
+
+
+
+
+
 In `/dssgfs01/working/atb299/NEMO_cfgs/GOSI9/GOSI9_eORCA12_config/eORCA12_inputs`:
 ```
 ncks -O -d   y,2114,2601 -d   x,2243,3420 EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.SSS.teos10.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.SSS.teos10_R12.nc
@@ -41,6 +53,8 @@ ncks -O -d   y,2114,2601 -d   x,2243,3420 shlat2d_eORCA12_southps.nc /dssgfs01/w
 ncks -O -d   y,2114,2601 -d   x,2243,3420 eORCA12_runoff_v2.4_GO6_ICB.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/eORCA12_runoff_v2.4_GO6_ICB_R12.nc
 ncks -O -d lat,2114,2601 -d lon,2243,3420 eORCA12_Goutorbe_weights_bilin.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/eORCA12_Goutorbe_weights_bilin_R12.nc
 ```
+
+[Of course one could use the `-F` argument for ncks to avoid the need to subtract one from each coordinate, but if you work in Python it is easy to forget about this offset, when to apply it and in which direction!]
 
 In addition to these, weights files are required for:
 * JRA (bilinear and bicubic)
