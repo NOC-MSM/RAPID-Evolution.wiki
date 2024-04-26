@@ -1,0 +1,66 @@
+# Creation of domain_cfg files
+Currently working here:
+
+`/dssgfs01/scratch/atb299/RAPID-Evolution/20240418/RAPID-Evolution/nemo/tools/DOMAINcfg/eORCA025-RAPID12-RAPID36`
+
+The AGRIF_FixedGrids.in for the double nest configuration is:
+```
+1
+750 1140 710 870 3 3 3
+1
+18 1092 137 307 3 3 3
+0
+0
+```
+
+Attempt to follow the methodology of https://github.com/oceandie/agrif_mo/wiki/2.-AGRIF-zoom-with-a-bathymetry-consistent-with-GOSI10 to create both nests with coastlines compatible with the standard GOSI10 eORCA12 configuration. This requires Diego's code mods to force nest coastlines to match the parent when nn_bathy = 3. 
+
+
+If using nn_bathy = 1, the bathymetry file supplied must match the geographical domain of the nest. It cannot be a global bathymetry.
+
+ncks -O -d y,2114,2601 -d x,2242,3419 1_eORCA12_bathymetry_v2.4_nohaloes.nc 1_eORCA12_bathymetry_v2.4_cutout.nc
+    cn_topo = 'eORCA12_bathymetry_v2.4_cutout.nc',
+    cn_bath = 'Bathymetry',
+    nn_bathy = 1,
+
+ncks -O -d y,6786,7303 -d x,6788,10017 eORCA_R36_bathymetry_v3.1_wcoords.nc 2_eORCA_R36_bathymetry_v3.1_cutout.nc
+
+
+
+
+
+# Subsetting of eORCA12 ancillary files
+
+In `/dssgfs01/working/atb299/NEMO_cfgs/GOSI9/GOSI9_eORCA12_config/eORCA12_inputs`:
+```
+ncks -O -d   y,2114,2601 -d   x,2243,3420 EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.SSS.teos10.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.SSS.teos10_R12.nc
+ncks -O -d   y,2114,2601 -d   x,2243,3420 EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.salinity.teos10.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.salinity.teos10_R12.nc
+ncks -O -d   y,2114,2601 -d   x,2243,3420 EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.temperature.teos10.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/EN.4.1.1.f.analysis.g10.1995-2014.eORCA12.temperature.teos10_R12.nc
+ncks -O -d   y,2114,2601 -d   x,2243,3420 shlat2d_eORCA12_southps.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/shlat2d_eORCA12_southps_R12.nc
+ncks -O -d   y,2114,2601 -d   x,2243,3420 eORCA12_runoff_v2.4_GO6_ICB.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/eORCA12_runoff_v2.4_GO6_ICB_R12.nc
+ncks -O -d lat,2114,2601 -d lon,2243,3420 eORCA12_Goutorbe_weights_bilin.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/eORCA12_Goutorbe_weights_bilin_R12.nc
+```
+
+In addition to these, weights files:
+* JRA (bilinear and bicubic)
+* merged_ESACCI_BIOMER4V1R1_CHL_REG05
+* geothermal_heating_orca025ext_extrap40_v4.2.nc
+* zdfiwm_forcing_eORCA025.nc
+
+These can be cropped from existing or created for the nest domains. In /dssgfs01/working/atb299/NEMO_cfgs/Casimir (note adjustment of lon values for v4.2 domain):
+```
+ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_zdfiwm_eORCA12_bilin.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/weights_zdfiwm_eORCA12_bilin_R12.nc`
+```
+
+In /dssgfs01/working/acc/FORCING/JRA:
+
+```
+ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_jra_eORCA12_bilin.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/weights_jra_eORCA12_bilin_R12.nc
+ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_jra_eORCA12_bicubic.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/weights_jra_eORCA12_bicubic_R12.nc
+```
+
+
+
+
+Files in `/dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/`
+
