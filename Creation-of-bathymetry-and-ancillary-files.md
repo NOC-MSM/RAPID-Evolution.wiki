@@ -1,7 +1,8 @@
 # Creation of domain_cfg files
 Currently working here:
-
-`/dssgfs01/scratch/atb299/RAPID-Evolution/20240418/RAPID-Evolution/nemo/tools/DOMAINcfg/eORCA025-RAPID12-RAPID36`
+```
+/dssgfs01/scratch/atb299/RAPID-Evolution/20240418/RAPID-Evolution/nemo/tools/DOMAINcfg/eORCA025-RAPID12-RAPID36
+```
 
 The AGRIF_FixedGrids.in for the double nest configuration is:
 ```
@@ -41,7 +42,7 @@ ncks -O -d   y,2114,2601 -d   x,2243,3420 eORCA12_runoff_v2.4_GO6_ICB.nc /dssgfs
 ncks -O -d lat,2114,2601 -d lon,2243,3420 eORCA12_Goutorbe_weights_bilin.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/eORCA12_Goutorbe_weights_bilin_R12.nc
 ```
 
-In addition to these, weights files:
+In addition to these, weights files are required for:
 * JRA (bilinear and bicubic)
 * merged_ESACCI_BIOMER4V1R1_CHL_REG05
 * geothermal_heating_orca025ext_extrap40_v4.2.nc
