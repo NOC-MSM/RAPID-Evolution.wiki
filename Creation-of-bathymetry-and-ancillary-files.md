@@ -27,7 +27,11 @@ ncks -O -d y,2114,2601 -d x,2242,3419 1_eORCA12_bathymetry_v2.4_nohaloes.nc 1_eO
 ncks -O -d y,6786,7303 -d x,6788,10017 eORCA_R36_bathymetry_v3.1_wcoords.nc 2_eORCA_R36_bathymetry_v3.1_cutout.nc
 
 
-
+```
+mv domain_cfg.nc eORCA025-RAPID12-RAPID36_domain_cfg.nc
+mv 1_domain_cfg.nc 1_eORCA025-RAPID12-RAPID36_domain_cfg.nc
+mv 2_domain_cfg.nc 2_eORCA025-RAPID12-RAPID36_domain_cfg.nc
+```
 
 
 # Subsetting of eORCA12 ancillary files
