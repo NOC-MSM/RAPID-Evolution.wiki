@@ -3,6 +3,11 @@ Currently working here:
 ```
 /dssgfs01/scratch/atb299/RAPID-Evolution/20240418/RAPID-Evolution/nemo/tools/DOMAINcfg/eORCA025-RAPID12-RAPID36
 ```
+Associate code in (to be cleaned):
+```
+Nest_domain_tests.ipynb
+```
+
 
 The AGRIF_FixedGrids.in for the double nest configuration is:
 ```
@@ -240,4 +245,13 @@ ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_jra_eORCA12_bicubic.nc /dssgfs
 
 
 Files in `/dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/`
+
+
+# Testing of bathymetries
+
+Currently working here:
+```
+/work/n01/n01/atb299/RAPID-Evo/20240413/RAPID-Evolution/nemo/cfgs/AGRIF_QCO/eORCA025-RAPID12-RAPID36
+```
+
 
