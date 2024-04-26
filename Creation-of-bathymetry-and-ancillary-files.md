@@ -35,10 +35,10 @@ ncks -O -d y,6786,7303 -d x,6788,10017 eORCA_R36_bathymetry_v3.1_wcoords.nc 2_eO
 ### Identifying the correct `x` and `y` values. 
 
 The 1/12 zoom is `xlo=750 xhi=1140 ylo=710 yhi=870 xref=3 yref=3 tref=3`. Coordinates start from 1 (Fortran), so if using Python it is necessary to subtract one from each coordinate value. By default halo sizes around the zoom are 4 nest cells in size, so these must be subtracted/added to enlarge the cutout. Hence, the zoom region is:
-* xlo_nest1 = (xlo-1)*xref - 4
-* xhi_nest1 = (xhi-1)*xref + 4
-* ylo_nest1 = (ylo-1)*yref - 4
-* yhi_nest1 = (yhi-1)*yref + 4
+* xlo_nest1 = (xlo-1)*xref - 4 == 
+* xhi_nest1 = (xhi-1)*xref + 4 == 
+* ylo_nest1 = (ylo-1)*yref - 4 == 
+* yhi_nest1 = (yhi-1)*yref + 4 == 
 
 
 
@@ -62,7 +62,7 @@ In addition to these, weights files are required for:
 * geothermal_heating_orca025ext_extrap40_v4.2.nc
 * zdfiwm_forcing_eORCA025.nc
 
-These can be cropped from existing or created for the nest domains. In /dssgfs01/working/atb299/NEMO_cfgs/Casimir (note adjustment of lon values for v4.2 domain):
+These can be cropped from existing or created for the nest domains. In `/dssgfs01/working/atb299/NEMO_cfgs/Casimir` (note adjustment of lon values for v4.2 domain):
 ```
 ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_zdfiwm_eORCA12_bilin.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/weights_zdfiwm_eORCA12_bilin_R12.nc`
 ```
