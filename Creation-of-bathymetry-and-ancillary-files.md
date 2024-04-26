@@ -17,15 +17,173 @@ The AGRIF_FixedGrids.in for the double nest configuration is:
 Attempt to follow the methodology of https://github.com/oceandie/agrif_mo/wiki/2.-AGRIF-zoom-with-a-bathymetry-consistent-with-GOSI10 to create both nests with coastlines compatible with the standard GOSI10 eORCA12 configuration. This requires Diego's code mods to force nest coastlines to match the parent when nn_bathy = 3. 
 
 
-If using nn_bathy = 1, the bathymetry file supplied must match the geographical domain of the nest. It cannot be a global bathymetry.
+If using nn_bathy = 1, the bathymetry file supplied must match the geographical domain of the nest (i.e. a cutout with the same dimensions). It cannot be a global bathymetry.
 
+```
 ncks -O -d y,2114,2601 -d x,2242,3419 1_eORCA12_bathymetry_v2.4_nohaloes.nc 1_eORCA12_bathymetry_v2.4_cutout.nc
     cn_topo = 'eORCA12_bathymetry_v2.4_cutout.nc',
     cn_bath = 'Bathymetry',
     nn_bathy = 1,
 
 ncks -O -d y,6786,7303 -d x,6788,10017 eORCA_R36_bathymetry_v3.1_wcoords.nc 2_eORCA_R36_bathymetry_v3.1_cutout.nc
+```
 
+The domains are built using two passes. In Pass1 the namelists are set as follows:
+
+```
+namelist_cfg:
+
+&namdom
+    ln_read_cfg = .true.,
+    cn_domcfg = 'domcfg_eORCA025_v3_nohaloes.nc',
+    ppglam0 = 999999.0,
+    ppgphi0 = 999999.0,
+    ppe1_deg = 999999.0,
+    ppe2_deg = 999999.0,
+    ppe1_m = 999999.0,
+    ppe2_m = 999999.0,
+    ppsur = -3958.951371276829,
+    ppa0 = 103.9530096,
+    ppa1 = 2.415951269,
+    ppacr = 7.0,
+    ppkth = 15.3510137,
+!    rn_e3zps_min = 25.0,
+!    rn_e3zps_rat = 0.2,
+    rn_hmin = -8.,
+   nn_msh      =    1      !  create (=1) a mesh file or not (=0)
+/
+
+&namcfg
+    ln_dept_mid = .true.,
+    cp_cfg = 'dumb',
+    jp_cfg = 025,
+    jpidta = 1440,
+    jpjdta = 1206,
+    jpkdta = 75,
+    ni0glo = 1440,
+    nj0glo = 1206,
+    jpkglo = 75,
+    jperio = 4,
+   ln_domclo = .true.
+/
+
+&namzgr
+    ln_zps = .true.,
+/
+
+&namclo ! (closed sea : need ln_domclo = .true. in namcfg)              (default: OFF)
+   nn_closea = 0           ! number of closed seas ( = 0; only the open_sea mask will be computed)
+/
+```
+
+```
+1_namelist_cfg:
+
+&namdom
+    cn_topo = 'eORCA12_bathymetry_v2.4_cutout.nc',
+    cn_bath = 'Bathymetry',
+    nn_bathy = 1,
+    nn_interp = 2,
+    ppglam0 = 999999.0,
+    ppgphi0 = 999999.0,
+    ppe1_deg = 999999.0,
+    ppe2_deg = 999999.0,
+    ppe1_m = 999999.0,
+    ppe2_m = 999999.0,
+    ppsur = -3958.951371276829,
+    ppa0 = 103.9530096,
+    ppa1 = 2.415951269,
+    ppacr = 7.0,
+    ppkth = 15.3510137,
+!    rn_e3zps_min = 25.0,
+!    rn_e3zps_rat = 0.2,
+    rn_hmin = -8.,
+   nn_msh      =    1      !  create (=1) a mesh file or not (=0)
+/
+
+&namcfg
+    ln_dept_mid = .true.,
+   cp_cfg = 'dumb'
+    jp_cfg = 025,
+   jpidta = 1178
+   jpjdta = 488
+    jpkdta = 75,
+   Ni0glo = 1178
+   Nj0glo = 488
+    jpkglo = 75,
+   jperio = 0
+   ln_domclo = .true.
+/
+
+&namzgr
+    ln_zps = .true.,
+/
+
+&namclo ! (closed sea : need ln_domclo = .true. in namcfg)              (default: OFF)
+   nn_closea = 0           ! number of closed seas ( = 0; only the open_sea mask will be computed)
+/
+```
+
+```
+2_namelist_cfg:
+
+&namdom
+    cn_topo = 'eORCA_R36_bathymetry_v3.1_cutout.nc',
+    cn_bath = 'Bathymetry',
+    nn_bathy = 3,
+    nn_interp = 2,
+    ppglam0 = 999999.0,
+    ppgphi0 = 999999.0,
+    ppe1_deg = 999999.0,
+    ppe2_deg = 999999.0,
+    ppe1_m = 999999.0,
+    ppe2_m = 999999.0,
+    ppsur = -3958.951371276829,
+    ppa0 = 103.9530096,
+    ppa1 = 2.415951269,
+    ppacr = 7.0,
+    ppkth = 15.3510137,
+!    rn_e3zps_min = 25.0,
+!    rn_e3zps_rat = 0.2,
+    rn_hmin = -8.,
+   nn_msh      =    1      !  create (=1) a mesh file or not (=0)
+/
+
+&namcfg
+    ln_dept_mid = .true.,
+   cp_cfg = 'dumb'
+    jp_cfg = 025,
+   jpidta = 3230
+   jpjdta = 518
+    jpkdta = 75,
+   Ni0glo = 3230
+   Nj0glo = 518
+    jpkglo = 75,
+   jperio = 0
+   ln_domclo = .true.
+/
+
+&namzgr
+    ln_zps = .true.,
+/
+
+&namclo ! (closed sea : need ln_domclo = .true. in namcfg)              (default: OFF)
+   nn_closea = 0           ! number of closed seas ( = 0; only the open_sea mask will be computed)
+/
+```
+
+I then merge the high resolution bathymetry with the coarse bathymetry created in 2_domain_cfg.nc to create `eORCA_R36_bathymetry_v3.1_cutout_R12coasts.nc`
+
+In Pass2 I then change:
+
+```
+2_namelist_cfg:
+
+    cn_topo = 'eORCA_R36_bathymetry_v3.1_cutout_R12coasts.nc',
+    nn_bathy = 1,
+```
+
+and rerun. Finally the domain files are renamed for RAPID-Evolution:
 
 ```
 mv domain_cfg.nc eORCA025-RAPID12-RAPID36_domain_cfg.nc
