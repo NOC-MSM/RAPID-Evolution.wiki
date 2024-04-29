@@ -245,6 +245,7 @@ ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_jra_eORCA12_bicubic.nc /dssgfs
 
 Currently working here for regular to ORCA:
 ```
+/dssgfs01/scratch/atb299/RAPID-Evolution/20240111/RAPID-Evolution/nemo/tools/WEIGHTS/RAPID12
 /dssgfs01/scratch/atb299/RAPID-Evolution/20240111/RAPID-Evolution/nemo/tools/WEIGHTS/RAPID36
 ```
 and here for ORCA to ORCA:
@@ -252,8 +253,24 @@ and here for ORCA to ORCA:
 /dssgfs01/scratch/atb299/RAPID-Evolution/20240202/RAPID-Evolution/nemo/tools/WEIGHTS/RAPID36
 ```
 
+Mapping ORCA to ORCA requires some code mods. At some point these ought to be coded such that it is possible to specify the type of weights at runtime, rather than relying on the user to build two separate executables.
 
+For now it is sufficient to check that the domain_cfg links in the folders are correct, remove the existing `WEIGHTS` folders (to avoid no_clobber issues) and then:
 
+``
+sbatch build_weights.slurm
+``
+
+I then rename the files:
+
+```
+rename .nc _R12.nc *nc
+rename .nc _R12.nc JRA/*nc
+rename JRA jra JRA/*nc
+rename bilinear bilin *nc
+```
+
+before moving them to the `RAPID_Evolution` folder.
 
 
 Files in `/dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/`
