@@ -241,6 +241,18 @@ ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_jra_eORCA12_bilin.nc /dssgfs01
 ncks -O -d lat,2114,2601 -d lon,2242,3419 weights_jra_eORCA12_bicubic.nc /dssgfs01/working/atb299/NEMO_cfgs/RAPID_Evolution/weights_jra_eORCA12_bicubic_R12.nc
 ```
 
+# Building Weights (temporary - to be cleaned)
+
+Currently working here for regular to ORCA:
+```
+/dssgfs01/scratch/atb299/RAPID-Evolution/20240111/RAPID-Evolution/nemo/tools/WEIGHTS/RAPID36
+```
+and here for ORCA to ORCA:
+```
+/dssgfs01/scratch/atb299/RAPID-Evolution/20240202/RAPID-Evolution/nemo/tools/WEIGHTS/RAPID36
+```
+
+
 
 
 
